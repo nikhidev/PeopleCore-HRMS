@@ -1,0 +1,11 @@
+services:
+  edge:
+    image: caddy:2
+    environment:
+      HR_DOMAIN: ${HR_DOMAIN:?Set HR_DOMAIN}
+    ports: ["80:80","443:443"]
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+volumes:
+  certificates:

@@ -1,0 +1,510 @@
+{
+  "info": {
+    "name": "PeopleCore HRMS",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:44080/api/v1"
+    },
+    {
+      "key": "demoPassword",
+      "value": ""
+    },
+    {
+      "key": "id",
+      "value": ""
+    },
+    {
+      "key": "department",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "POST /auth/login",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"employee@peoplecore.test\",\n  \"password\": \"{{demoPassword}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST /auth/refresh",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/refresh",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "POST /auth/logout",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/logout",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "GET /me",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/me"
+      }
+    },
+    {
+      "name": "GET /departments",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/departments"
+      }
+    },
+    {
+      "name": "POST /departments",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/departments",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Operations\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /employees",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/employees"
+      }
+    },
+    {
+      "name": "POST /employees",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/employees",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Synthetic Person\",\n  \"jobTitle\": \"Analyst\",\n  \"departmentId\": \"{{department}}\",\n  \"hireDate\": \"2026-11-28\",\n  \"email\": \"example@peoplecore.test\",\n  \"password\": \"{{demoPassword}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /employees/{id}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/employees/{{id}}"
+      }
+    },
+    {
+      "name": "POST /employees/{id}/status",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/employees/{{id}}/status",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"active\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /employees/{id}/shift",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/employees/{{id}}/shift"
+      }
+    },
+    {
+      "name": "PUT /employees/{id}/shift",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/employees/{{id}}/shift",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": \"22:00\",\n  \"end\": \"06:00\",\n  \"zone\": \"Asia/Kolkata\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /holidays",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/holidays"
+      }
+    },
+    {
+      "name": "POST /holidays",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/holidays",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"day\": \"2027-01-01\",\n  \"label\": \"New Year\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST /attendance/clock",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/attendance/clock",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"action\": \"in\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /employees/{id}/attendance",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/employees/{{id}}/attendance"
+      }
+    },
+    {
+      "name": "PUT /employees/{id}/attendance",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/employees/{{id}}/attendance",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"clockIn\": \"2024-02-28T18:30:00Z\",\n  \"clockOut\": \"2024-02-29T03:30:00Z\",\n  \"reason\": \"Approved correction\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /leaves",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/leaves"
+      }
+    },
+    {
+      "name": "POST /leaves",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/leaves",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"starts\": \"2027-01-04\",\n  \"ends\": \"2027-01-04\",\n  \"kind\": \"paid\",\n  \"reason\": \"Planned leave\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST /leaves/{id}/decision",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/leaves/{{id}}/decision",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"decision\": \"approved\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /leaves/{id}/calendar",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/leaves/{{id}}/calendar"
+      }
+    },
+    {
+      "name": "GET /employees/{id}/balances",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/employees/{{id}}/balances"
+      }
+    },
+    {
+      "name": "GET /employees/{id}/salary",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/employees/{{id}}/salary"
+      }
+    },
+    {
+      "name": "PUT /employees/{id}/salary",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/employees/{{id}}/salary",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"base\": 540000,\n  \"allowance\": 35000,\n  \"deduction\": 5000,\n  \"overtimeRate\": 2500\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /payroll/rules",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/payroll/rules"
+      }
+    },
+    {
+      "name": "POST /payroll/rules",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/payroll/rules",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"deductionBps\": 500,\n  \"standardMinutes\": 480\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /payroll/runs",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/payroll/runs"
+      }
+    },
+    {
+      "name": "POST /payroll/runs",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/payroll/runs",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"period\": \"2026-11-01\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST /payroll/runs/{id}/verify",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/payroll/runs/{{id}}/verify",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "GET /payroll/runs/{id}/export",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/payroll/runs/{{id}}/export"
+      }
+    },
+    {
+      "name": "GET /payslips",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/payslips"
+      }
+    },
+    {
+      "name": "GET /payslips/{id}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/payslips/{{id}}"
+      }
+    },
+    {
+      "name": "GET /employees/{id}/reviews",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/employees/{{id}}/reviews"
+      }
+    },
+    {
+      "name": "POST /employees/{id}/reviews",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/employees/{{id}}/reviews",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"rating\": 4,\n  \"summary\": \"Synthetic review\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /employees/{id}/documents",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/employees/{{id}}/documents"
+      }
+    },
+    {
+      "name": "POST /employees/{id}/documents",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/employees/{{id}}/documents",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"filename\": \"sample.txt\",\n  \"contents\": \"VGVzdA==\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /documents/{id}/download",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/documents/{{id}}/download"
+      }
+    },
+    {
+      "name": "GET /analytics",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/analytics"
+      }
+    },
+    {
+      "name": "GET /notifications",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/notifications"
+      }
+    },
+    {
+      "name": "GET /notifications/jobs",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/notifications/jobs"
+      }
+    },
+    {
+      "name": "POST /notifications/jobs/{id}/retry",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/notifications/jobs/{{id}}/retry",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "GET /audit",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/audit"
+      }
+    }
+  ]
+}
