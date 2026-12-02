@@ -46,6 +46,8 @@ function submit(action:Mutation,path:string,build:(data:FormData)=>object,messag
 function Portal(){
  const query=useQueryClient();
  const [tab,setTab]=useState("Overview"),[status,setStatus]=useState(""),[busy,setBusy]=useState(false);
+ const [creating,setCreating]=useState(false);
+ const registration=useData<{registrationEnabled:boolean}>("/auth/config");
  const session=useData<User>("/me"),user=session.data;
  const staff=!!user&&["hr","admin"].includes(user.role);
  const payroll=user?.role==="payroll";
@@ -62,7 +64,7 @@ function Portal(){
   }catch(error){setStatus((error as Error).message);return false;}finally{setBusy(false);}
  };
  if(session.isPending)return <main><p>Loading workspace…</p></main>;
- if(!user)return <main className="login"><div className="brand"><span className="mark">P</span>PeopleCore</div><Panel title="Sign in"><p className="muted">Open your employee operations workspace.</p>{status&&<p className="status" role="status">{status}</p>}<form className="form-footer" onSubmit={submit(action,"/auth/login",f=>({email:value(f,"email"),password:value(f,"password")}),"")}><Field name="email" label="Email address" type="email"/><Field name="password" label="Password" type="password"/><button className="primary" disabled={busy}>Sign in</button></form></Panel></main>;
+ if(!user)return <main className="login"><div className="brand"><span className="mark">P</span>PeopleCore</div><Panel title={creating?"Create a self-service account":"Sign in"}><p className="muted">Open your employee operations workspace.</p>{status&&<p className="status" role="status">{status}</p>}<form className="form-footer" key={String(creating)} onSubmit={submit(action,creating?"/auth/register":"/auth/login",f=>({email:value(f,"email"),password:value(f,"password"),...(creating?{name:value(f,"name")}:{})}),"")}>{creating&&<Field name="name" label="Name"/>}<Field name="email" label="Email address" type="email"/><Field name="password" label="Password" type="password"/>{creating&&<p>Use fictional employee details and a password with at least 12 characters.</p>}<button className="primary" disabled={busy}>{creating?"Create account":"Sign in"}</button>{registration.data?.registrationEnabled&&<button type="button" disabled={busy} onClick={()=>{setCreating(!creating);setStatus("");}}>{creating?"Back to sign in":"Create an account"}</button>}</form></Panel></main>;
  const modules:[string,string][]=[["Overview","▥"],["People","◎"],["Leave","◫"],...(user.employee_id?[["Attendance","◷"] as [string,string],["Payslips","≡"] as [string,string]]:[]),...(payroll?[["Payroll","▤"] as [string,string]]:[]),...(staff?[["Departments","▦"] as [string,string],["Audit","◇"] as [string,string]]:[])];
  const me=employees.data?.find(e=>e.id===user.employee_id);
  return <div className="shell"><aside><div className="brand"><span className="mark">P</span>PeopleCore</div><nav aria-label="Workspace">{modules.map(([name,icon])=><button key={name} aria-current={tab===name?"page":undefined} onClick={()=>{setTab(name);setStatus("");}}><span aria-hidden="true">{icon}</span>{name}</button>)}</nav><div className="profile"><strong>{me?.name??"People Operations"}</strong><p>{user.email}</p></div></aside>
